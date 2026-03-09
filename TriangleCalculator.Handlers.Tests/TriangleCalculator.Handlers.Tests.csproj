@@ -21,6 +21,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\TriangleCalculator.Domain.Tests\TriangleCalculator.Domain.Tests.csproj" />
       <ProjectReference Include="..\TriangleCalculator.Handlers\TriangleCalculator.Handlers.csproj" />
     </ItemGroup>
 

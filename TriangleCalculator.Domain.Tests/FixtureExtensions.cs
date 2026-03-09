@@ -1,6 +1,6 @@
 using AutoFixture;
 
-namespace TriangleCalculator.Handlers.Tests;
+namespace TriangleCalculator.Domain.Tests;
 
 public static class FixtureExtensions
 {

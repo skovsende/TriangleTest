@@ -1,5 +1,6 @@
 using AutoFixture;
 using Moq;
+using TriangleCalculator.Domain.Tests;
 
 namespace TriangleCalculator.Handlers.Tests;
 
