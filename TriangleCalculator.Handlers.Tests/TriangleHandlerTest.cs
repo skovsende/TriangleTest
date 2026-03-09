@@ -30,15 +30,16 @@ public class TriangleHandlerTest
         _console.Verify(c => c.WriteScalene(), Times.Never);      
     }
     
-    [Fact]
-    public void ReturnIsoscelesTringleIfTwoSidesAreEqual()
+    [Theory]
+    [InlineData(2, 2, 3)]
+    [InlineData(2, 3, 2)]
+    [InlineData(3, 2, 2)]
+    public void ReturnIsoscelesTringleIfTwoSidesAreEqual(
+        decimal firstSideLength, decimal secondSideLength, decimal thirdSideLength)
     {
-        var sideLength = _fixture.Create<decimal>();
-        var thirdSideLength = _fixture.CreateDecimal(1, sideLength * 2 - 1);
-
         _console.SetupSequence(c => c.GetTriangleLineLength())
-            .Returns(sideLength)
-            .Returns(sideLength)
+            .Returns(firstSideLength)
+            .Returns(secondSideLength)
             .Returns(thirdSideLength);
         
         _handler.Handle();
@@ -48,13 +49,11 @@ public class TriangleHandlerTest
         _console.Verify(c => c.WriteScalene(), Times.Never);      
     }
     
-    [Fact]
-    public void ReturnScaleneTringleIfNoSidesAreEqual()
+    [Theory]
+    [InlineData(2, 3, 4)]
+    public void ReturnScaleneTringleIfNoSidesAreEqual(
+        decimal firstSideLength, decimal secondSideLength, decimal thirdSideLength)
     {
-        var firstSideLength = _fixture.Create<decimal>();
-        var secondSideLength = _fixture.Create<decimal>();
-        var thirdSideLength = _fixture.CreateDecimal(1, firstSideLength + secondSideLength - 1);
-        
         _console.SetupSequence(c => c.GetTriangleLineLength())
             .Returns(firstSideLength)
             .Returns(secondSideLength)

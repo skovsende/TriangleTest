@@ -75,6 +75,9 @@ public class TriangleTest
     [InlineData(1, 1, 3)]
     [InlineData(1, 3, 1)]
     [InlineData(3, 1, 1)]   
+    [InlineData(1, 1, 2)]
+    [InlineData(1, 2, 1)]
+    [InlineData(2, 1, 1)]   
     public void ReturnErrorIfLongestSideIsLongerThanOtherTwoSides(
         decimal firstSideLength, decimal secondSideLength, decimal thirdSideLength)
     {
