@@ -33,7 +33,7 @@ public class TriangleTest
     {
         var firstSideLength = _fixture.Create<decimal>();
         var secondSideLength = _fixture.Create<decimal>();
-        var thirdSideLength = _fixture.CreateDecimal(1, firstSideLength + secondSideLength);
+        var thirdSideLength = _fixture.CreateDecimal(1, firstSideLength + secondSideLength - 0.01m);
         
         var (triangle, _) = Triangle.Create(firstSideLength, secondSideLength, thirdSideLength);
         
