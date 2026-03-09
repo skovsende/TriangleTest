@@ -10,8 +10,11 @@ public class TriangleHandler(IConsole console)
         var sideTwoLength = console.GetTriangleLineLength();
         var sideThreeLength = console.GetTriangleLineLength();
 
-        var triangle = Triangle.Create(sideOneLength, sideTwoLength, sideThreeLength);
+        var (triangle, error) = Triangle.Create(sideOneLength, sideTwoLength, sideThreeLength);
 
+        if(error != null)
+            console.WriteError(error);       
+        
         switch (triangle)
         {
             case EquilateralTriangle:
@@ -20,7 +23,7 @@ public class TriangleHandler(IConsole console)
             case IsoscelesTriangle:
                 console.WriteIsosceles();
                 return;
-            default:
+            case ScaleneTriangle:
                 console.WriteScalene();
                 break;
         }
@@ -33,4 +36,5 @@ public interface IConsole
     void WriteEquilateral();
     void WriteIsosceles();
     void WriteScalene();
+    void WriteError(string error);
 }

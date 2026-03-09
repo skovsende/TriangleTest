@@ -12,7 +12,7 @@ public class TriangleTest
     {
         var sideLength = _fixture.Create<decimal>();
         
-        var triangle = Triangle.Create(sideLength, sideLength, sideLength);
+        var (triangle, _) = Triangle.Create(sideLength, sideLength, sideLength);
         
         triangle.ShouldBeOfType<EquilateralTriangle>();
     }
@@ -23,7 +23,7 @@ public class TriangleTest
         var sideLength = _fixture.Create<decimal>();
         var thirdSideLength = _fixture.CreateDecimal(1, sideLength * 2);
         
-        var triangle = Triangle.Create(sideLength, sideLength, thirdSideLength);
+        var (triangle, _) = Triangle.Create(sideLength, sideLength, thirdSideLength);
         
         triangle.ShouldBeOfType<IsoscelesTriangle>();
     }
@@ -35,8 +35,38 @@ public class TriangleTest
         var secondSideLength = _fixture.Create<decimal>();
         var thirdSideLength = _fixture.CreateDecimal(1, firstSideLength + secondSideLength);
         
-        var triangle = Triangle.Create(firstSideLength, secondSideLength, thirdSideLength);
+        var (triangle, _) = Triangle.Create(firstSideLength, secondSideLength, thirdSideLength);
         
         triangle.ShouldBeOfType<ScaleneTriangle>();
     }
+    
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void ReturnErrorIfFirstSideIsZeroOrLess(decimal sideLength)
+    {
+        var (_, error) = Triangle.Create(sideLength, _fixture.Create<decimal>(), _fixture.Create<decimal>());
+        
+        error.ShouldBe("First side must be a positive number");
+    }   
+    
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void ReturnErrorIfSecondSideIsZeroOrLess(decimal sideLength)
+    {
+        var (_, error) = Triangle.Create(_fixture.Create<decimal>(), sideLength, _fixture.Create<decimal>());
+        
+        error.ShouldBe("Second side must be a positive number");
+    }   
+    
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void ReturnErrorIfThirdSideIsZeroOrLess(decimal sideLength)
+    {
+        var (_, error) = Triangle.Create(_fixture.Create<decimal>(), _fixture.Create<decimal>(), sideLength);
+        
+        error.ShouldBe("Third side must be a positive number");
+    }   
 }

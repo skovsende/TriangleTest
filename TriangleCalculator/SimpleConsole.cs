@@ -24,4 +24,9 @@ public class SimpleConsole : IConsole
     {
         Console.WriteLine("Triangle is Scalene");
     }
+
+    public void WriteError(string error)
+    {
+        Console.WriteLine(error);      
+    }
 }

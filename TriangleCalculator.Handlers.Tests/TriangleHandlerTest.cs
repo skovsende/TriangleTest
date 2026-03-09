@@ -66,4 +66,18 @@ public class TriangleHandlerTest
         _console.Verify(c => c.WriteIsosceles(), Times.Never);       
         _console.Verify(c => c.WriteEquilateral(), Times.Never);     
     }
+
+    [Fact]
+    public void ReturnErrorIfPresent()
+    {
+        _console.Setup(x => x.GetTriangleLineLength())
+            .Returns(0m);
+        
+        _handler.Handle();
+        
+        _console.Verify(x => x.WriteError("First side must be a positive number"), Times.Once);
+        _console.Verify(c => c.WriteEquilateral(), Times.Never);     
+        _console.Verify(c => c.WriteIsosceles(), Times.Never);
+        _console.Verify(c => c.WriteScalene(), Times.Never);     
+    }
 }
