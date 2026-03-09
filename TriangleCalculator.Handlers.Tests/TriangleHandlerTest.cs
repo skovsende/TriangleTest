@@ -34,7 +34,7 @@ public class TriangleHandlerTest
     public void ReturnIsoscelesTringleIfTwoSidesAreEqual()
     {
         var sideLength = _fixture.Create<decimal>();
-        var thirdSideLength = _fixture.CreateDecimal(1, sideLength * 2);
+        var thirdSideLength = _fixture.CreateDecimal(1, sideLength * 2 - 1);
 
         _console.SetupSequence(c => c.GetTriangleLineLength())
             .Returns(sideLength)
@@ -53,7 +53,7 @@ public class TriangleHandlerTest
     {
         var firstSideLength = _fixture.Create<decimal>();
         var secondSideLength = _fixture.Create<decimal>();
-        var thirdSideLength = _fixture.CreateDecimal(1, firstSideLength + secondSideLength);
+        var thirdSideLength = _fixture.CreateDecimal(1, firstSideLength + secondSideLength - 1);
         
         _console.SetupSequence(c => c.GetTriangleLineLength())
             .Returns(firstSideLength)

@@ -13,6 +13,9 @@ public class Triangle
         if(sideThree <= 0)
             return (null, "Third side must be a positive number");
         
+        if(sideOne + sideTwo <= sideThree || sideOne + sideThree <= sideTwo || sideTwo + sideThree <= sideOne)
+            return (null, "Impossible triangle shape. Longest side must be shorter than the sum of the other two sides");       
+        
         if(sideOne == sideTwo && sideOne == sideThree)
             return (new EquilateralTriangle(), null);
         
