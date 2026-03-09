@@ -4,12 +4,30 @@ public class TriangleHandler(IConsole console)
 {
     public void Handle()
     {
-        throw new NotImplementedException();
+        var sideOneLength = console.GetTriangleLineLength();
+        var sideTwoLength = console.GetTriangleLineLength();
+        var sideThreeLength = console.GetTriangleLineLength();
+
+        if (sideOneLength == sideTwoLength && sideOneLength == sideThreeLength)
+        {
+            console.WriteEquilateral();
+            return;           
+        }
+
+        if (sideOneLength == sideTwoLength || sideOneLength == sideThreeLength || sideTwoLength == sideThreeLength)
+        {
+            console.WriteIsosceles();
+            return;
+        }
+
+        console.WriteScalene();
     }
 }
 
 public interface IConsole
 {
-    void WriteLine(string message);
-    string GetTriangleLineLength();
+    decimal GetTriangleLineLength();
+    void WriteEquilateral();
+    void WriteIsosceles();
+    void WriteScalene();
 }

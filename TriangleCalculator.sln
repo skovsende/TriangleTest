@@ -9,6 +9,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{788D62
 		.gitignore = .gitignore
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TriangleCalculator.Handlers.Tests", "TriangleCalculator.Handlers.Tests\TriangleCalculator.Handlers.Tests.csproj", "{260962FA-0819-4F0B-95E4-A84BC94D8E8A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,5 +25,9 @@ Global
 		{450EC182-6691-4AC4-A794-784CB6B01509}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{450EC182-6691-4AC4-A794-784CB6B01509}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{450EC182-6691-4AC4-A794-784CB6B01509}.Release|Any CPU.Build.0 = Release|Any CPU
+		{260962FA-0819-4F0B-95E4-A84BC94D8E8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{260962FA-0819-4F0B-95E4-A84BC94D8E8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{260962FA-0819-4F0B-95E4-A84BC94D8E8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{260962FA-0819-4F0B-95E4-A84BC94D8E8A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
