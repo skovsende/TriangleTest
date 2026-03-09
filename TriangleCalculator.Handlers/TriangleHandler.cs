@@ -1,3 +1,5 @@
+using TriangleCalculator.Domain;
+
 namespace TriangleCalculator.Handlers;
 
 public class TriangleHandler(IConsole console)
@@ -8,19 +10,20 @@ public class TriangleHandler(IConsole console)
         var sideTwoLength = console.GetTriangleLineLength();
         var sideThreeLength = console.GetTriangleLineLength();
 
-        if (sideOneLength == sideTwoLength && sideOneLength == sideThreeLength)
-        {
-            console.WriteEquilateral();
-            return;           
-        }
+        var triangle = Triangle.Create(sideOneLength, sideTwoLength, sideThreeLength);
 
-        if (sideOneLength == sideTwoLength || sideOneLength == sideThreeLength || sideTwoLength == sideThreeLength)
+        switch (triangle)
         {
-            console.WriteIsosceles();
-            return;
+            case EquilateralTriangle:
+                console.WriteEquilateral();
+                return;
+            case IsoscelesTriangle:
+                console.WriteIsosceles();
+                return;
+            default:
+                console.WriteScalene();
+                break;
         }
-
-        console.WriteScalene();
     }
 }
 
