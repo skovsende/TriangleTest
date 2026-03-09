@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TriangleCalculator", "TriangleCalculator\TriangleCalculator.csproj", "{FE30CD83-542F-478B-A73C-996A818FFA00}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TriangleCalculator.Handlers", "TriangleCalculator.Handlers\TriangleCalculator.Handlers.csproj", "{450EC182-6691-4AC4-A794-784CB6B01509}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{788D6219-F3ED-48D8-AEEE-88BF705EC770}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FE30CD83-542F-478B-A73C-996A818FFA00}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE30CD83-542F-478B-A73C-996A818FFA00}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE30CD83-542F-478B-A73C-996A818FFA00}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FE30CD83-542F-478B-A73C-996A818FFA00}.Release|Any CPU.Build.0 = Release|Any CPU
+		{450EC182-6691-4AC4-A794-784CB6B01509}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{450EC182-6691-4AC4-A794-784CB6B01509}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{450EC182-6691-4AC4-A794-784CB6B01509}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{450EC182-6691-4AC4-A794-784CB6B01509}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
